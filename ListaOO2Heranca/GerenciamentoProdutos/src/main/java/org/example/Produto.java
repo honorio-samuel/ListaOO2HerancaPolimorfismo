@@ -1,0 +1,25 @@
+package org.example;
+
+public abstract class Produto {
+    private String nome;
+    private double precoUnitario;
+    private double quantidadeEmEstoque;
+
+    public abstract double calcularPreco(double quantidadeVendida);
+
+    public void baixarEstoque(double quantidade) {
+        if (quantidade > this.quantidadeEmEstoque) {
+            throw new IllegalArgumentException("Estoque insuficiente para o produto: " + nome);
+        }
+        this.quantidadeEmEstoque -= quantidade;
+    }
+
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+
+    public double getPrecoUnitario() { return precoUnitario; }
+    public void setPrecoUnitario(double precoUnitario) { this.precoUnitario = precoUnitario; }
+
+    public double getQuantidadeEmEstoque() { return quantidadeEmEstoque; }
+    public void setQuantidadeEmEstoque(double quantidadeEmEstoque) { this.quantidadeEmEstoque = quantidadeEmEstoque; }
+}
